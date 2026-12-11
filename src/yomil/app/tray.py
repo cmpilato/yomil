@@ -53,7 +53,8 @@ def make_icon(badge: int = 0) -> wx.Icon:
     icon = wx.Icon(_icon_file(), wx.BITMAP_TYPE_ICO, 32, 32)
     if not badge:
         return icon
-    bmp = wx.Bitmap(icon)
+    bmp = wx.Bitmap()
+    bmp.CopyFromIcon(icon)
     dc = wx.MemoryDC(bmp)
     gc = wx.GraphicsContext.Create(dc)
     gc.SetBrush(wx.Brush(wx.Colour("#B3261E")))
